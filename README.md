@@ -1,10 +1,17 @@
 # Databricks CaseOps Lakehouse
 
-[![Databricks CaseOps Lakehouse, following a document from source to a reviewed export](docs/images/cover.png)](https://github.com/NavidBroumandfar/databricks-caseops-lakehouse/wiki)
+[![CaseOps Lakehouse. Trace a record back to its source document.](docs/visuals/cover.svg)](https://github.com/NavidBroumandfar/databricks-caseops-lakehouse/wiki)
 
 [Project guide](https://github.com/NavidBroumandfar/databricks-caseops-lakehouse/wiki) · [Worked example](https://github.com/NavidBroumandfar/databricks-caseops-lakehouse/wiki/Walkthrough) · [Design decisions](https://github.com/NavidBroumandfar/databricks-caseops-lakehouse/wiki/Architecture)
 
 **A payment service goes down for 42 minutes.** The [sample incident report](examples/incident_report_sample.md) lists four affected systems, the time of the rollback and the steps taken to restore service. What should the next team receive, and how can they check it against the original?
+
+<picture>
+  <source media="(max-width: 760px)" srcset="docs/visuals/workflow-mobile.svg">
+  <img width="100%" src="docs/visuals/workflow.svg" alt="Bronze, Silver and Gold keep the source traceable. Eligible records can leave the lakehouse. Exceptions go to review.">
+</picture>
+
+[Pipeline](src/pipelines/run_databricks_pipeline.py) · [Review queue](src/pipelines/review_queue.py) · [Full architecture](docs/assets/databricks-caseops-architecture-flow.svg)
 
 I designed the pipeline to preserve the source, extract the details and decide whether a record is ready to leave the system. You can trace the example from the [incident report](examples/incident_report_sample.md) through the [expected extraction](examples/expected_silver_incident_report.json) to the [routing decision](examples/expected_gold_incident_report.json). An [unrecognised document](examples/quarantine_gold_record.json) stays in the review queue with no export path.
 
